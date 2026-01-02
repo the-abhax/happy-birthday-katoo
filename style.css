@@ -1,0 +1,142 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Segoe UI', cursive;
+}
+
+body {
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd1dc, #fff1f5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* Main container */
+.container {
+  width: 92%;
+  max-width: 720px;
+  max-height: 92vh;
+  background: rgba(255,255,255,0.85);
+  padding: 18px;
+  border-radius: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+}
+
+/* Headings */
+h1 {
+  color: #ff4d6d;
+  font-size: 2rem;
+}
+
+h1 span {
+  color: #c9184a;
+}
+
+.subtitle {
+  margin: 8px 0 12px;
+  color: #555;
+}
+
+/* Photo section */
+.photo-section {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 12px;
+  transition: all 0.8s ease;
+}
+
+.photo-section img {
+  width: 70%;
+  max-width: 360px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+  transition: all 0.8s ease;
+}
+
+/* Shrink + slide up on magic */
+.photo-section.shrink {
+  transform: translateY(-20px);
+}
+
+.photo-section.shrink img {
+  width: 45%;
+  height: 120px;
+  opacity: 0.85;
+}
+
+/* Button */
+button {
+  background: #ff4d6d;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 25px;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+
+/* Letter box */
+.letter-box {
+  display: none;
+  flex: 1;
+  overflow-y: auto;
+  text-align: left;
+  padding: 15px;
+  border-radius: 15px;
+  background: #fff;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #6a040f;
+  white-space: pre-line;
+}
+
+/* Cursor */
+.cursor {
+  font-weight: bold;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+/* Flowers */
+.flower {
+  position: absolute;
+  font-size: 24px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  from {
+    transform: translateY(100vh) rotate(0deg);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-10vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* Mobile tweaks */
+@media (max-width: 480px) {
+  h1 { font-size: 1.7rem; }
+
+  .photo-section img {
+    width: 85%;
+    height: 160px;
+  }
+
+  .letter-box {
+    font-size: 0.9rem;
+  }
+}
